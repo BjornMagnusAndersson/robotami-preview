@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-DnJJEFV7RkM+Cjg2CAKFD+wKWh/f+snGgTD91mfzB1Q=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-gtF49UbVLWcfjVeD3BqbUx9dBBeijbkzVRi/b19x358=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05080d">
 <title>RobotAmI prufa</title>
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RobotAmI prufa">
-<link rel="stylesheet" href="assets/app-4VNN6HGJ.css">
+<link rel="stylesheet" href="assets/app-AEIABJYB.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -35,7 +35,7 @@
 </button>
 
 <section id="menu" class="panel" hidden>
-  <button id="menuX"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" data-icon="close"><path class="thick" d="M12 12l24 24M36 12L12 36"/></svg></button>
+  <button id="menuX" class="panel-x"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" data-icon="close"><path class="thick" d="M12 12l24 24M36 12L12 36"/></svg></button>
   <h2 data-t="menuTitle">Fyrir fullorðna</h2>
   <p id="menuInfo" class="small"></p>
   <h3 data-t="soundTitle">Hljóð, tónlist og titringur</h3>
@@ -118,6 +118,9 @@
   <h3 data-t="diaryTitle">Námsferill</h3>
   <p class="small" data-t="diaryAbout">Það sem hann fann út – og það sem hann glímdi við. Allt geymt á þessu tæki.</p>
   <div class="row"><button id="reportOpen" data-t="diaryOpen">Opna Námsferil</button></div>
+  <h3 data-t="licencesTitle">Leyfi</h3>
+  <p class="small" data-t="licencesAbout">Leikurinn notar opinn hugbúnað og letur sem aðrir gerðu. Hér eru leyfin þeirra í heild.</p>
+  <div class="row"><button id="licencesOpen" data-t="licencesOpen">Opna leyfi</button></div>
   <p class="small" data-t="installHelp">Á iPad: Deila → Setja á heimaskjá. Þá geymast vélmennin örugglega.</p>
   <button id="menuClose" class="big" data-t="menuClose">Loka</button>
 </section>
@@ -181,7 +184,7 @@
     'RA-A03': ['Hljóð fór ekki í gang', 'The sound system (Web Audio) could not start. src/core/sound.js.'],
     'RA-A04': ['Ónettengd útgáfa virkar ekki', 'The service worker (offline copy) could not be registered. The register script added by tools/build.mjs.'],
     'RA-A05': ['Leikurinn hlóðst ekki', 'The game script threw while starting. Detail = the message.'],
-    'RA-A06': ['Leikjaskrá vantaði', 'A game file (assets/…) could not be downloaded: offline before it was stored, or a half-arrived update. Detail = the file. tools/build.mjs, src/web/sw.js.'],
+    'RA-A06': ['Leikjaskrá vantaði', 'A game file (assets/…, or licences.json for the Leyfi page in the grown-up menu) could not be downloaded: offline before it was stored, or a half-arrived update. Detail = the file. tools/build.mjs, src/web/sw.js.'],
     'RA-A07': ['Tónlist hikstaði', 'The music player (src/core/music.js) could not make the band for a song or schedule its notes. Detail = the song key or "scheduler". The game goes on without that song.'],
     'RA-A08': ['Síðasta ræsing kláraðist ekki', 'The last start did not finish: the page was closed or killed (by the iPad, or a person closing the app) before the start button showed. Logged by the next start, which found the start note (localStorage robotami.start). Detail = the step it reached and how far into it, the renderer and quality tier, and the seconds from the start to that step. src/core/start.js, boot in src/main.js.'],
   };
@@ -250,8 +253,8 @@
   root.addEventListener('error', e => { if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName)) report('RA-A06', e.target.src || e.target.href); }, true);
 
   const RA = {
-    build: '0e3ead4dfc',         // filled in by tools/build.mjs: a fingerprint of the built page
-    version: '0.3.10',        // filled in by tools/build.mjs from package.json
+    build: '84f004fd24',         // filled in by tools/build.mjs: a fingerprint of the built page
+    version: '0.3.11',        // filled in by tools/build.mjs from package.json
     home: HOME,                // this copy's name: every storage key and cache of the game starts with it
     codes: CODES, report, guard, list, asText,
     /** Remove every entry (the "Hreinsa" button in the grown-up menu). */
@@ -266,7 +269,7 @@
   root.RA = RA;
 })(window);
 </script>
-<script type="module" src="assets/game-SZ64YI5S.js"></script>
+<script type="module" src="assets/game-MLXSYRRZ.js"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg =>
   reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'redundant') RA.report('RA-A04', 'install'); }); })
 ).catch(e => RA.report('RA-A04', '', e)));</script>

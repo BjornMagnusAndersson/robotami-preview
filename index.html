@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Y9HN0GUK0K4E9sJ2RuZChj8y1H2lXxvT+0YxjenMNg0=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-DnJJEFV7RkM+Cjg2CAKFD+wKWh/f+snGgTD91mfzB1Q=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05080d">
 <title>RobotAmI prufa</title>
@@ -13,20 +13,20 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RobotAmI prufa">
-<link rel="stylesheet" href="assets/app-LRNYFCZQ.css">
+<link rel="stylesheet" href="assets/app-4VNN6HGJ.css">
 </head>
 <body>
 <div id="stage"></div>
 <div id="skip" hidden></div>
 
 <div id="title">
-  <h1 data-t="title"></h1>
-  <p id="status"></p>
+  <h1 data-t="title">RobotAmI</h1>
+  <p id="status" data-t="startFiles">Sæki skrár…</p>
   <div id="warmth"><i></i></div>
-  <button id="start" class="big" data-t="start" hidden></button>
+  <button id="start" class="big" data-t="start" hidden>Byrja</button>
 </div>
 
-<button id="test" class="big"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" data-icon="wheel"></svg><span data-t="test"></span></button>
+<button id="test" class="big"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" data-icon="wheel"><circle class="thick" cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="5"/><g transform="rotate(0 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(72 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(144 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(216 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(288 24 24)"><path d="M24 19v-8.5"/></g></svg><span data-t="test">Prófa</span></button>
 
 <div id="veil" hidden><b></b></div>
 
@@ -35,18 +35,19 @@
 </button>
 
 <section id="menu" class="panel" hidden>
-  <h2 data-t="menuTitle"></h2>
+  <button id="menuX"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" data-icon="close"><path class="thick" d="M12 12l24 24M36 12L12 36"/></svg></button>
+  <h2 data-t="menuTitle">Fyrir fullorðna</h2>
   <p id="menuInfo" class="small"></p>
-  <h3 data-t="soundTitle"></h3>
+  <h3 data-t="soundTitle">Hljóð, tónlist og titringur</h3>
   <div class="setting">
-    <span data-t="sound"></span>
+    <span data-t="sound">Hljóð</span>
     <div class="seg" data-setting="sound">
-      <button data-v="1" data-t="on"></button>
-      <button data-v="0" data-t="off"></button>
+      <button data-v="1" data-t="on">Á</button>
+      <button data-v="0" data-t="off">Af</button>
     </div>
   </div>
   <div class="setting">
-    <span data-t="volume"></span>
+    <span data-t="volume">Hljóðstyrkur</span>
     <div class="seg meter" data-setting="volume">
       <button data-v="0.2" aria-label="20%"><i></i></button>
       <button data-v="0.4" aria-label="40%"><i></i></button>
@@ -56,14 +57,14 @@
     </div>
   </div>
   <div class="setting">
-    <span data-t="music"></span>
+    <span data-t="music">Tónlist</span>
     <div class="seg" data-setting="music">
-      <button data-v="1" data-t="on"></button>
-      <button data-v="0" data-t="off"></button>
+      <button data-v="1" data-t="on">Á</button>
+      <button data-v="0" data-t="off">Af</button>
     </div>
   </div>
   <div class="setting">
-    <span data-t="musicVolume"></span>
+    <span data-t="musicVolume">Styrkur tónlistar</span>
     <div class="seg meter" data-setting="musicVolume">
       <button data-v="0.2" aria-label="20%"><i></i></button>
       <button data-v="0.4" aria-label="40%"><i></i></button>
@@ -73,18 +74,18 @@
     </div>
   </div>
   <div class="setting">
-    <span data-t="vibration"></span>
+    <span data-t="vibration">Titringur</span>
     <div class="seg" data-setting="vibration">
-      <button data-v="0" data-t="off"></button>
+      <button data-v="0" data-t="off">Af</button>
       <button data-v="1">1</button>
       <button data-v="2">2</button>
       <button data-v="3">3</button>
     </div>
   </div>
-  <p id="vibrationNote" class="small" data-t="vibrationNone" hidden></p>
-  <h3 data-t="fontTitle"></h3>
+  <p id="vibrationNote" class="small" data-t="vibrationNone" hidden>Ekki stutt á þessu tæki – við notum hljóð og hreyfingu</p>
+  <h3 data-t="fontTitle">Letur</h3>
   <div class="setting">
-    <span data-t="font"></span>
+    <span data-t="font">Lesletur</span>
     <div class="seg fonts" data-setting="font">
       <button data-v="nunito">Nunito</button>
       <button data-v="andika">Andika</button>
@@ -92,38 +93,33 @@
       <button data-v="lexend">Lexend</button>
     </div>
   </div>
-  <p id="fontSample" class="font-sample" data-t="fontSample"></p>
-  <h3 data-t="helpTitle"></h3>
+  <p id="fontSample" class="font-sample" data-t="fontSample">Hæ! Ég er Hannes. Þriggja hjóla bíll – 10 + 7 = 17</p>
+  <h3 data-t="helpTitle">Hjálparinn</h3>
   <div class="setting">
-    <span data-t="help"></span>
+    <span data-t="help">Hjálp Hannesar</span>
     <div class="seg" data-setting="help">
-      <button data-v="much" data-t="helpMuch"></button>
-      <button data-v="normal" data-t="helpNormal"></button>
-      <button data-v="little" data-t="helpLittle"></button>
+      <button data-v="much" data-t="helpMuch">Mikil</button>
+      <button data-v="normal" data-t="helpNormal">Venjuleg</button>
+      <button data-v="little" data-t="helpLittle">Lítil</button>
     </div>
   </div>
-  <h3 data-t="backup"></h3>
+  <h3 data-t="backup">Afrit</h3>
   <div class="row">
-    <button id="backupExport" data-t="backupExport"></button>
-    <button id="backupImport" data-t="backupImport"></button>
+    <button id="backupExport" data-t="backupExport">Vista afrit</button>
+    <button id="backupImport" data-t="backupImport">Sækja afrit</button>
     <input id="importFile" type="file" accept=".json,application/json" hidden>
   </div>
-  <h3 data-t="errors"></h3>
+  <h3 data-t="errors">Villukóðar</h3>
   <pre id="errorList"></pre>
   <div class="row">
-    <button id="errorsCopy" data-t="errorsCopy"></button>
-    <button id="errorsClear" data-t="errorsClear"></button>
+    <button id="errorsCopy" data-t="errorsCopy">Afrita</button>
+    <button id="errorsClear" data-t="errorsClear">Hreinsa</button>
   </div>
-  <h3 data-t="diaryTitle"></h3>
-  <p class="small" data-t="diaryAbout"></p>
-  <div id="diaryDays"></div>
-  <pre id="diaryList"></pre>
-  <div class="row">
-    <button id="diarySave" data-t="diarySave"></button>
-    <button id="diaryClear" data-t="diaryClear"></button>
-  </div>
-  <p class="small" data-t="installHelp"></p>
-  <button id="menuClose" class="big" data-t="menuClose"></button>
+  <h3 data-t="diaryTitle">Námsferill</h3>
+  <p class="small" data-t="diaryAbout">Það sem hann fann út – og það sem hann glímdi við. Allt geymt á þessu tæki.</p>
+  <div class="row"><button id="reportOpen" data-t="diaryOpen">Opna Námsferil</button></div>
+  <p class="small" data-t="installHelp">Á iPad: Deila → Setja á heimaskjá. Þá geymast vélmennin örugglega.</p>
+  <button id="menuClose" class="big" data-t="menuClose">Loka</button>
 </section>
 
 <div id="toast" role="status"></div>
@@ -162,12 +158,14 @@
     'RA-S05': ['Gat ekki búið til afrit', 'Exporting the backup file failed. exportBackup in src/ui/menu.js.'],
     'RA-S06': ['Hlutur er ekki lengur til', 'A saved id (part, socket, colour, stripe pattern, block) no longer exists and was skipped. Ids must never be renamed.'],
     'RA-S07': ['Vélmennakóðinn virkaði ekki', 'A robot share code pasted into the garage could not be read (cut off, damaged or from a newer version). Detail = why (no code, code version N, …). decodeRobot in src/core/share.js, fromCode in src/ui/garage.js.'],
+    'RA-S08': ['Námsferill í afritinu var ekki réttur', 'The Námsferill part of a backup file: on import it could not be read (damaged, not ours, or from a newer version) – the diary was left as it was and the save in the file loaded all the same (detail = the file name); or on export it could not be made – the file was saved with the save alone (detail = "export"). readDiary and diaryPart in src/core/diary.js, the backup buttons in src/ui/menu.js.'],
     // G: graphics (src/gfx/)
     'RA-G01': ['Þrívíddin fór ekki í gang', '3D could not start (neither WebGPU nor WebGL2). startRenderer in src/gfx/renderer.js.'],
-    'RA-G02': ['Þrívíddin datt út', 'The graphics device was lost (memory pressure) and the game restarts it, one quality tier lower for good (unless it happened while the page was out of view). src/gfx/renderer.js, restart in src/main.js, lost() in src/gfx/quality.js.'],
+    'RA-G02': ['Þrívíddin datt út', 'The graphics were lost (memory pressure; on iPadOS 16 also locking and waking the iPad, D-085) and the game builds them again in place, behind the wipe: he stays where he was. In view it also goes one quality tier lower for good (not when it happened while the page was out of view or just back). src/gfx/renderer.js (regained), regain in src/main.js, lost() in src/gfx/quality.js.'],
     'RA-G03': ['Prófunarsalurinn opnaðist ekki', 'The test hall (its scene, the robot or their physics) could not be built; the game stays in the workshop. openHall in src/main.js, src/scenes/testdrive.js.'],
     'RA-G04': ['Mynd teiknaðist ekki', 'The picture of a part (the tray of the build screen) or of a robot (a garage card) could not be made; it shows no picture. Detail = part id, or "robot" and its id. src/workshop/pictures.js.'],
     'RA-G05': ['Skipt yfir í WebGL 2', 'WebGPU failed while the game started (detail: "error" with the message, or "stuck"). The first time the game tries WebGPU again one quality tier lower; the second time this device starts on WebGL 2 from now on (localStorage robotami.webgl; ?webgpu in the address forgets it). watchStart in src/gfx/renderer.js.'],
+    'RA-G06': ['Þrívíddin kom ekki aftur', 'The graphics were lost (RA-G02) and could not be built again in place: WebGL 2 did not come back within 10 s of the page being in view ("not back"), or the new renderer or its pictures failed (the message). The game then starts again – the last resort. regain in src/main.js, regained in src/gfx/renderer.js.'],
     // D: parts
     'RA-D01': ['Hlutur teiknaðist ekki', 'A part failed to build and is left out. Detail = part id; its build() in src/parts/.'],
     // F: physics
@@ -185,6 +183,7 @@
     'RA-A05': ['Leikurinn hlóðst ekki', 'The game script threw while starting. Detail = the message.'],
     'RA-A06': ['Leikjaskrá vantaði', 'A game file (assets/…) could not be downloaded: offline before it was stored, or a half-arrived update. Detail = the file. tools/build.mjs, src/web/sw.js.'],
     'RA-A07': ['Tónlist hikstaði', 'The music player (src/core/music.js) could not make the band for a song or schedule its notes. Detail = the song key or "scheduler". The game goes on without that song.'],
+    'RA-A08': ['Síðasta ræsing kláraðist ekki', 'The last start did not finish: the page was closed or killed (by the iPad, or a person closing the app) before the start button showed. Logged by the next start, which found the start note (localStorage robotami.start). Detail = the step it reached and how far into it, the renderer and quality tier, and the seconds from the start to that step. src/core/start.js, boot in src/main.js.'],
   };
 
   let starting = true;          // true until the game says it has started (RA.started())
@@ -251,8 +250,8 @@
   root.addEventListener('error', e => { if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName)) report('RA-A06', e.target.src || e.target.href); }, true);
 
   const RA = {
-    build: '5c8b84d7bb',         // filled in by tools/build.mjs: a fingerprint of the built page
-    version: '0.3.9',        // filled in by tools/build.mjs from package.json
+    build: '0e3ead4dfc',         // filled in by tools/build.mjs: a fingerprint of the built page
+    version: '0.3.10',        // filled in by tools/build.mjs from package.json
     home: HOME,                // this copy's name: every storage key and cache of the game starts with it
     codes: CODES, report, guard, list, asText,
     /** Remove every entry (the "Hreinsa" button in the grown-up menu). */
@@ -267,7 +266,7 @@
   root.RA = RA;
 })(window);
 </script>
-<script type="module" src="assets/game-Z2N4WXIF.js"></script>
+<script type="module" src="assets/game-SZ64YI5S.js"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg =>
   reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'redundant') RA.report('RA-A04', 'install'); }); })
 ).catch(e => RA.report('RA-A04', '', e)));</script>

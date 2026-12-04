@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-gtF49UbVLWcfjVeD3BqbUx9dBBeijbkzVRi/b19x358=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-KxxdrwQWdgHnwtsGfTG8F2C7DxG5H42Ls9oDSKM+VpI=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05080d">
 <title>RobotAmI prufa</title>
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RobotAmI prufa">
-<link rel="stylesheet" href="assets/app-AEIABJYB.css">
+<link rel="stylesheet" href="assets/app-N5B3MWN7.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -147,7 +147,7 @@
    ===================================================================== */
 (function (root) {
   'use strict';
-  const HOME = 'robotami-preview';          // filled in by tools/build.mjs: 'robotami' (the live game) or 'robotami-preview'
+  const HOME = 'robotami-preview';          // filled in by tools/build.mjs: 'robotami' (the live game), 'robotami-preview' or 'robotami-preview-<idea>'
   const LOG_KEY = HOME + '.errors';
   const MAX = 40;
 
@@ -253,8 +253,8 @@
   root.addEventListener('error', e => { if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName)) report('RA-A06', e.target.src || e.target.href); }, true);
 
   const RA = {
-    build: '84f004fd24',         // filled in by tools/build.mjs: a fingerprint of the built page
-    version: '0.3.11',        // filled in by tools/build.mjs from package.json
+    build: '0c2b1363c5',         // filled in by tools/build.mjs: a fingerprint of the built page
+    version: '0.3.12',        // filled in by tools/build.mjs from package.json
     home: HOME,                // this copy's name: every storage key and cache of the game starts with it
     codes: CODES, report, guard, list, asText,
     /** Remove every entry (the "Hreinsa" button in the grown-up menu). */
@@ -269,7 +269,7 @@
   root.RA = RA;
 })(window);
 </script>
-<script type="module" src="assets/game-MLXSYRRZ.js"></script>
+<script type="module" src="assets/game-3C2OC5XP.js"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg =>
   reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'redundant') RA.report('RA-A04', 'install'); }); })
 ).catch(e => RA.report('RA-A04', '', e)));</script>

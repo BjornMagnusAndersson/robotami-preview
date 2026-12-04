@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-AYIXKyaiXqJ+fk9WC9p/VZ7LyJY1Y4CAebiZkmEHd7M=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-YsYzEdIwU0udE+j4HBj4RyCJAEEkAVN9wbPw0y9ySYs=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05080d">
 <title>RobotAmI prufa lessons</title>
@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RobotAmI prufa lessons">
-<link rel="stylesheet" href="assets/app-7SC4VCVS.css">
+<link rel="stylesheet" href="assets/app-7OAA3OX5.css">
 <link rel="modulepreload" href="assets/chunk-MCYV5IOM.js">
 </head>
 <body>
@@ -27,7 +27,7 @@
   <button id="start" class="big" data-t="start" hidden>Byrja</button>
 </div>
 
-<button id="test" class="big"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" data-icon="wheel"><circle class="thick" cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="5"/><g transform="rotate(0 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(72 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(144 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(216 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(288 24 24)"><path d="M24 19v-8.5"/></g></svg><span data-t="test">Prófa</span></button>
+<button id="test" class="big" data-allow="test"><svg class="icon" viewBox="0 0 48 48" aria-hidden="true" data-icon="wheel"><circle class="thick" cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="5"/><g transform="rotate(0 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(72 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(144 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(216 24 24)"><path d="M24 19v-8.5"/></g><g transform="rotate(288 24 24)"><path d="M24 19v-8.5"/></g></svg><span data-t="test">Prófa</span></button>
 
 <div id="veil" hidden><b></b></div>
 
@@ -254,8 +254,8 @@
   root.addEventListener('error', e => { if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName)) report('RA-A06', e.target.src || e.target.href); }, true);
 
   const RA = {
-    build: 'f8855b960c',         // filled in by tools/build.mjs: a fingerprint of the built page
-    version: '0.3.13',        // filled in by tools/build.mjs from package.json
+    build: 'ad509716ee',         // filled in by tools/build.mjs: a fingerprint of the built page
+    version: '0.3.14',        // filled in by tools/build.mjs from package.json
     home: HOME,                // this copy's name: every storage key and cache of the game starts with it
     codes: CODES, report, guard, list, asText,
     /** Remove every entry (the "Hreinsa" button in the grown-up menu). */
@@ -270,7 +270,7 @@
   root.RA = RA;
 })(window);
 </script>
-<script type="module" src="assets/game-6HYURNGR.js"></script>
+<script type="module" src="assets/game-QSDWMW4I.js"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg =>
   reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'redundant') RA.report('RA-A04', 'install'); }); })
 ).catch(e => RA.report('RA-A04', '', e)));</script>

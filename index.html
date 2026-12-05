@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-1vjCWt1RlCgs1eq3CyH6uuXs7te/ppoeYBF6G7yi5HE=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-5pCuBqdXJdeCGYUZ37pvdJS+pGreEHdKkFpilCWF+cc=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05080d">
 <title>RobotAmI prufa</title>
@@ -13,12 +13,40 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RobotAmI prufa">
-<link rel="stylesheet" href="assets/app-4XLVTSUY.css">
+<link rel="stylesheet" href="assets/app-3SYS3TAG.css">
+<link rel="modulepreload" href="assets/chunk-6MNNJZGS.js">
 <link rel="modulepreload" href="assets/chunk-RFJETKBF.js">
 </head>
 <body>
 <div id="stage"></div>
 <div id="skip" hidden></div>
+
+<!-- The loading toy (src/ui/toy.js, toy.css): Hannes's orb floats here while the game starts – poke him, drag him.
+     Drawn once; all its motion moves whole boxes, so it keeps going while the game is busy starting. -->
+<div id="toy" data-mood="calm" aria-hidden="true">
+  <div class="toy-home">
+    <div class="toy-bob">
+      <i class="toy-halo"></i>
+      <svg class="toy-ring toy-ticks" viewBox="0 0 120 120"><circle cx="60" cy="60" r="40"/></svg>
+      <svg class="toy-ring toy-arcs" viewBox="0 0 120 120"><circle cx="60" cy="60" r="47"/></svg>
+      <svg class="toy-ball" viewBox="0 0 120 120">
+        <defs>
+          <radialGradient id="toyGlass" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#3fd8ff" stop-opacity=".95"/><stop offset=".45" stop-color="#0b3a55" stop-opacity=".96"/><stop offset="1" stop-color="#04121d" stop-opacity=".98"/></radialGradient>
+          <clipPath id="toyInside"><circle cx="60" cy="60" r="27"/></clipPath>
+        </defs>
+        <g transform="translate(60 60) rotate(-18)"><ellipse class="toy-loop" rx="55" ry="15"/></g>
+        <circle class="toy-glass" cx="60" cy="60" r="27"/>
+        <path class="toy-scan" clip-path="url(#toyInside)" d="M30 33h60M30 38h60M30 43h60M30 48h60M30 53h60M30 58h60M30 63h60M30 68h60M30 73h60M30 78h60M30 83h60M30 88h60"/>
+        <path class="toy-shine" d="M40 50a22 22 0 0 1 16-13"/>
+        <g class="toy-face" data-face="calm"><rect x="47.5" y="49" width="7" height="14" rx="3.5"/><rect x="65.5" y="49" width="7" height="14" rx="3.5"/><path d="M53 70q7 5 14 0"/></g>
+        <g class="toy-face" data-face="happy"><path d="M45.5 59q5.5-10 11 0M63.5 59q5.5-10 11 0M51 67q9 11 18 0"/></g>
+        <g class="toy-face" data-face="wide"><circle cx="50" cy="55" r="6"/><circle cx="70" cy="55" r="6"/><ellipse class="toy-o" cx="60" cy="72" rx="3.2" ry="3.8"/></g>
+        <g class="toy-face" data-face="squeeze"><path d="M45.5 50l9.5 6-9.5 6M74.5 50l-9.5 6 9.5 6M50 73l5-3.5 5 3.5 5-3.5 5 3.5"/></g>
+        <g transform="translate(60 60) rotate(-18)"><path class="toy-loop" d="M55 0a55 15 0 0 1-110 0"/><circle class="toy-bead" cx="-38" cy="10.8" r="3.6"/></g>
+      </svg>
+    </div>
+  </div>
+</div>
 
 <div id="title">
   <h1 data-t="title">RobotAmI</h1>
@@ -254,7 +282,7 @@
   root.addEventListener('error', e => { if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName)) report('RA-A06', e.target.src || e.target.href); }, true);
 
   const RA = {
-    build: 'd06e73496a',         // filled in by tools/build.mjs: a fingerprint of the built page
+    build: 'ca15efc81f',         // filled in by tools/build.mjs: a fingerprint of the built page
     version: '0.3.16',        // filled in by tools/build.mjs from package.json
     home: HOME,                // this copy's name: every storage key and cache of the game starts with it
     codes: CODES, report, guard, list, asText,
@@ -270,7 +298,8 @@
   root.RA = RA;
 })(window);
 </script>
-<script type="module" src="assets/game-6GOM2NJU.js"></script>
+<script type="module" src="assets/early-ZY7SV27G.js"></script>
+<script type="module" src="assets/game-5YZWTJX4.js"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg =>
   reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'redundant') RA.report('RA-A04', 'install'); }); })
 ).catch(e => RA.report('RA-A04', '', e)));</script>

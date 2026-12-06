@@ -2,7 +2,7 @@
 <html lang="is">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-svdeMkH0P0qPzChtglqPrqRtT78VaRCbPmWxt7AyyPA=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-a/dgp5r9bstvEgnIqky9MNWeNzQPvCO0B/2gz6+pCRs=' 'sha256-IXmbdrpaSgFdhzGAOe7lSirJSFeFCeKXnXAFFipNfZY='; style-src 'self'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#05080d">
 <title>RobotAmI prufa fight</title>
@@ -13,9 +13,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RobotAmI prufa fight">
-<link rel="stylesheet" href="assets/app-OOT4ISCV.css">
-<link rel="modulepreload" href="assets/chunk-BS5BKKEU.js">
-<link rel="modulepreload" href="assets/chunk-O4I2BC3J.js">
+<link rel="stylesheet" href="assets/app-3DQ4P3D5.css">
+<link rel="modulepreload" href="assets/chunk-DG4A6EQZ.js">
+<link rel="modulepreload" href="assets/chunk-IQNYNAFL.js">
 </head>
 <body>
 <div id="stage"></div>
@@ -132,6 +132,17 @@
       <button data-v="little" data-t="helpLittle">Lítil</button>
     </div>
   </div>
+  <h3 data-t="homeTitle">Framvinda</h3>
+  <div class="setting">
+    <span data-t="homeSend">Senda framvindu til Magnúsar</span>
+    <div class="seg" data-setting="reportHome">
+      <button data-v="1" data-t="on">Á</button>
+      <button data-v="0" data-t="off">Af</button>
+    </div>
+  </div>
+  <p class="small" data-t="homeWhat">Leikurinn sendir einu sinni á dag hvað hann gerir og hve lengi, ásamt vélmennunum hans og villukóðum. Aldrei neitt sem hann skrifar.</p>
+  <p class="small" data-t="homeWhy">Svo Magnús sjái hvað honum finnst skemmtilegt, búi til meira af því og lagi það sem er erfitt.</p>
+  <p id="homeSent" class="small" hidden></p>
   <h3 data-t="backup">Afrit</h3>
   <div class="row">
     <button id="backupExport" data-t="backupExport">Vista afrit</button>
@@ -191,6 +202,7 @@
     'RA-S06': ['Hlutur er ekki lengur til', 'A saved id (part, socket, colour, stripe pattern, block) no longer exists and was skipped. Ids must never be renamed.'],
     'RA-S07': ['Vélmennakóðinn virkaði ekki', 'A robot share code pasted into the garage could not be read (cut off, damaged or from a newer version). Detail = why (no code, code version N, …). decodeRobot in src/core/share.js, fromCode in src/ui/garage.js.'],
     'RA-S08': ['Námsferill í afritinu var ekki réttur', 'The Námsferill part of a backup file: on import it could not be read (damaged, not ours, or from a newer version) – the diary was left as it was and the save in the file loaded all the same (detail = the file name); or on export it could not be made – the file was saved with the save alone (detail = "export"). readDiary and diaryPart in src/core/diary.js, the backup buttons in src/ui/menu.js.'],
+    'RA-S09': ['Framvindan sendist ekki', 'The daily report to the owner (src/core/report-home.js; only while the grown-up switch is on) did not go through: detail "network" (no connection, or the browser blocked it), "no answer" (30 s), "http N" (the address of the script answered N: wrong address, or the deployment archived), "answer …" (it answered something other than ok: the script failed, or access is not "Anyone") or "package" (the report could not be made). Nothing is lost: it tries again at the next start. send() in src/core/report-home.js, doPost in Code.gs of the owner (notes: private/report-home).'],
     // G: graphics (src/gfx/)
     'RA-G01': ['Þrívíddin fór ekki í gang', '3D could not start (neither WebGPU nor WebGL2). startRenderer in src/gfx/renderer.js.'],
     'RA-G02': ['Þrívíddin datt út', 'The graphics were lost (memory pressure; on iPadOS 16 also locking and waking the iPad, D-085) and the game builds them again in place, behind the wipe: he stays where he was. In view it also goes one quality tier lower for good (not when it happened while the page was out of view or just back). src/gfx/renderer.js (regained), regain in src/main.js, lost() in src/gfx/quality.js.'],
@@ -203,6 +215,7 @@
     // F: physics
     'RA-F01': ['Eðlisfræðin fór ekki í gang', 'The physics engine could not start. src/sim/world.js.'],
     'RA-F02': ['Vélmenni var endurstillt', 'The physics went wild (a robot or a toy flew off or numbers broke), so it was put back. Detail = starter, or the toy (crate, pin, domino, ball). isWild in src/sim/world.js, step in src/scenes/testdrive.js and src/sim/toys.js.'],
+    'RA-F03': ['Prufuakstur mistókst', 'The stopwatch lesson could not test-drive the robot to lay its finish line (trialRun in src/sim/measure.js, pacedCourse in src/learn/stage.js); the line stays where the hall has it. Detail = the message.'],
     // L: logic (program blocks)
     'RA-L01': ['Kubbur keyrðist ekki', 'A program block could not run and was skipped. Detail = block id. src/logic/run.js.'],
     // B: the ring
@@ -282,7 +295,7 @@
   root.addEventListener('error', e => { if (e.target && /^(SCRIPT|LINK)$/.test(e.target.tagName)) report('RA-A06', e.target.src || e.target.href); }, true);
 
   const RA = {
-    build: '1ee25b9dde',         // filled in by tools/build.mjs: a fingerprint of the built page
+    build: '4b4e762db8',         // filled in by tools/build.mjs: a fingerprint of the built page
     version: '0.3.16',        // filled in by tools/build.mjs from package.json
     home: HOME,                // this copy's name: every storage key and cache of the game starts with it
     codes: CODES, report, guard, list, asText,
@@ -298,8 +311,8 @@
   root.RA = RA;
 })(window);
 </script>
-<script type="module" src="assets/early-T7O66P57.js"></script>
-<script type="module" src="assets/game-VM5622EC.js"></script>
+<script type="module" src="assets/early-LNXWGW2S.js"></script>
+<script type="module" src="assets/game-KFJXVNRX.js"></script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').then(reg =>
   reg.addEventListener('updatefound', () => { const w = reg.installing; w.addEventListener('statechange', () => { if (w.state === 'redundant') RA.report('RA-A04', 'install'); }); })
 ).catch(e => RA.report('RA-A04', '', e)));</script>

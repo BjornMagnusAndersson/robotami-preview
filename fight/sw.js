@@ -10,8 +10,8 @@
    ('…-pictures', src/workshop/pictures.js), which this file leaves alone.
    The live game and the preview can share a device (both are on the same site): each copy's caches carry its own
    name ('robotami-…' or 'robotami-preview-…'), so one never removes the other's. */
-const CACHE = 'robotami-preview-fight-1ee25b9dde';
-const FILES = ["./","index.html","manifest.webmanifest","licences.json","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","assets/early-T7O66P57.js","assets/game-VM5622EC.js","assets/chunk-BS5BKKEU.js","assets/chunk-T35WFLGS.js","assets/chunk-O4I2BC3J.js","assets/oxanium-latin-700-normal-JQROCSFN.woff2","assets/nunito-latin-800-normal-ZLC45ULI.woff2","assets/andika-latin-700-normal-D2RPVM4Y.woff2","assets/atkinson-hyperlegible-latin-700-normal-FHYJOTYL.woff2","assets/lexend-latin-700-normal-NRQL6SY6.woff2","assets/app-OOT4ISCV.css","assets/rapier-4e9890fd2d.wasm"];
+const CACHE = 'robotami-preview-fight-4b4e762db8';
+const FILES = ["./","index.html","manifest.webmanifest","licences.json","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","assets/early-LNXWGW2S.js","assets/game-KFJXVNRX.js","assets/chunk-DG4A6EQZ.js","assets/chunk-EHXRKFCN.js","assets/chunk-IQNYNAFL.js","assets/oxanium-latin-700-normal-JQROCSFN.woff2","assets/nunito-latin-800-normal-ZLC45ULI.woff2","assets/andika-latin-700-normal-D2RPVM4Y.woff2","assets/atkinson-hyperlegible-latin-700-normal-FHYJOTYL.woff2","assets/lexend-latin-700-normal-NRQL6SY6.woff2","assets/app-3DQ4P3D5.css","assets/rapier-4e9890fd2d.wasm"];
 const GAME_CACHE = new RegExp(`^${CACHE.slice(0, -10)}[0-9a-f]{10}$`);   // this copy's caches of game builds (not the pictures)
 
 /**
@@ -44,6 +44,7 @@ const storedPage = () => caches.open(CACHE).then(c => c.match('index.html'));
 
 self.addEventListener('fetch', e => {
   const req = e.request;
+  // only this site's GET requests: anything else (the report home's POST to the owner's sheet) goes past, never stored
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   // The page: network first (so updates arrive), this build's stored page when offline or the server fails.
   if (req.mode === 'navigate') {

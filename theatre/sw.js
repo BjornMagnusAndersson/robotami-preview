@@ -10,8 +10,8 @@
    ('…-pictures', src/workshop/pictures.js), which this file leaves alone.
    The live game and the preview can share a device (both are on the same site): each copy's caches carry its own
    name ('robotami-…' or 'robotami-preview-…'), so one never removes the other's. */
-const CACHE = 'robotami-preview-theatre-f461e7f7d4';
-const FILES = ["./","index.html","manifest.webmanifest","licences.json","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","assets/early-XBB4RAVW.js","assets/game-GONWF5LN.js","assets/chunk-4VK5E2V7.js","assets/chunk-KSJAD7YK.js","assets/chunk-E33AQO23.js","assets/oxanium-latin-700-normal-JQROCSFN.woff2","assets/nunito-latin-800-normal-ZLC45ULI.woff2","assets/andika-latin-700-normal-D2RPVM4Y.woff2","assets/atkinson-hyperlegible-latin-700-normal-FHYJOTYL.woff2","assets/lexend-latin-700-normal-NRQL6SY6.woff2","assets/app-UZTLYVVW.css","assets/rapier-4e9890fd2d.wasm"];
+const CACHE = 'robotami-preview-theatre-836b553aa1';
+const FILES = ["./","index.html","manifest.webmanifest","licences.json","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","assets/early-ED5BDB6B.js","assets/game-ZMO7DMH7.js","assets/chunk-ANPKU6CM.js","assets/chunk-FCYH6MHG.js","assets/chunk-SZM3G637.js","assets/oxanium-latin-700-normal-JQROCSFN.woff2","assets/nunito-latin-800-normal-ZLC45ULI.woff2","assets/andika-latin-700-normal-D2RPVM4Y.woff2","assets/atkinson-hyperlegible-latin-700-normal-FHYJOTYL.woff2","assets/lexend-latin-700-normal-NRQL6SY6.woff2","assets/app-R5IJUHYI.css","assets/rapier-4e9890fd2d.wasm"];
 const GAME_CACHE = new RegExp(`^${CACHE.slice(0, -10)}[0-9a-f]{10}$`);   // this copy's caches of game builds (not the pictures)
 
 /**

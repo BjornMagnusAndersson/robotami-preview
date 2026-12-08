@@ -1,1 +1,0 @@
-import{d as r,k as n,n as t}from"./chunk-XCG63YI7.js";function a(){try{return t(JSON.parse(localStorage.getItem(RA.home+".v1")??"null")?.settings)}catch{return t(null)}}document.addEventListener("gesturestart",e=>e.preventDefault());var o=a();r(o);n({calm:()=>o.reducedMotion||matchMedia("(prefers-reduced-motion: reduce)").matches});
